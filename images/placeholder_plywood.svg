@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="100%" height="100%">
+  <rect width="500" height="350" fill="#EFE5D8"/>
+  <rect x="15" y="15" width="470" height="320" fill="#FAF5EE" stroke="#D6C4B0" stroke-width="3" rx="12"/>
+  <!-- Wood grain lines -->
+  <path d="M30 60 Q 250 80 470 60" stroke="#E8DACB" stroke-width="2" fill="none"/>
+  <path d="M30 140 Q 250 170 470 135" stroke="#E8DACB" stroke-width="2" fill="none"/>
+  <path d="M30 220 Q 250 200 470 230" stroke="#E8DACB" stroke-width="2" fill="none"/>
+  <!-- Botanical branch sketch -->
+  <g transform="translate(200, 70)" stroke="#3A2C21" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <path d="M50 130 Q 50 60 70 20"/>
+    <path d="M53 100 Q 30 85 35 70 C 45 70 52 85 53 100 Z" fill="#FAF5EE"/>
+    <path d="M58 75 Q 85 65 80 50 C 70 50 60 63 58 75 Z" fill="#FAF5EE"/>
+    <path d="M65 40 Q 40 30 45 15 C 55 15 62 28 65 40 Z" fill="#FAF5EE"/>
+  </g>
+  <text x="250" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#5A3F2C" font-weight="600" text-anchor="middle">Пример лазерного принта на фанере</text>
+  <text x="250" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#8C735D" text-anchor="middle">Художественное вживление рисунка в массив дерева</text>
+</svg>
