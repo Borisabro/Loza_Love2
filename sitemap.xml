@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Главная страница -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <!-- Каталог и галерея изделий -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/gallery.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <!-- Условия заказа, доставки и правила ухода -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/order.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Процесс создания бумажной лозы и декор на фанере -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/process.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Контакты мастера и форма заказа -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/contacts.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- История и принципы мастера Натальи Аброскиной -->
+  <url>
+    <loc>https://solnechnaya-loza.netlify.app/about.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

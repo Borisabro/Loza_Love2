@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея работ — Солнечная лоза | Наталья Аброскина</title>
+  <meta name="description" content="Фотографии плетёных корзин, кашпо, панно, шкатулок и абажуров из бумажной лозы мастера Натальи Аброскиной. Все изделия изготавливаются на заказ.">
+  <meta name="author" content="Наталья Аброскина">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <!-- Иконка сайта (Favicon) -->
+  <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / Мессенджеры (Telegram, WhatsApp, ВКонтакте, Одноклассники) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Солнечная лоза">
+  <meta property="og:title" content="Галерея плетёных изделий — «Солнечная лоза»">
+  <meta property="og:description" content="Каталог авторских работ: корзинки, кашпо, короба для дома, панно и декор. Выберите понравившуюся модель или закажите по своим размерам.">
+  <meta property="og:image" content="images/site/og-preview.jpg">
+  <meta property="og:image:secure_url" content="images/site/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Солнечная лоза — авторские плетёные изделия из бумажной лозы">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Галерея плетёных изделий — «Солнечная лоза»">
+  <meta name="twitter:description" content="Каталог авторских работ: корзинки, кашпо, короба для дома, панно и декор. Выберите понравившуюся модель или закажите по своим размерам.">
+  <meta name="twitter:image" content="images/site/og-preview.jpg">
+  <meta name="twitter:image:alt" content="Солнечная лоза — авторские плетёные изделия из бумажной лозы">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" style="background:#FAF7F2; border:1px solid #E8DED1; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; flex-shrink:0;">
+  <svg viewBox="0 0 64 64" style="width:24px; height:24px;">
+    <circle cx="32" cy="32" r="23" fill="#F7A258"/>
+    <circle cx="32" cy="32" r="17" fill="#FDF1E8"/>
+    <path d="M32 16 C38 22, 42 29, 32 44 C22 29, 26 22, 32 16 Z" fill="#4D7C5F"/>
+  </svg>
+</span>
+        Солнечная лоза
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="gallery.html" class="nav-link active">Галерея</a>
+        <a href="order.html" class="nav-link">Как заказать</a>
+        <a href="process.html" class="nav-link">Изготовление</a>
+        <a href="about.html" class="nav-link">Обо мне</a>
+        <a href="contacts.html" class="nav-link">Контакты</a>
+        
+      </nav>
+
+      <div class="nav-actions">
+        <a href="contacts.html" class="btn btn-primary btn-sm header-cta">Заказать</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Открыть меню">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <line x1="3" y1="12" x2="21" y2="12"/>
+    <line x1="3" y1="18" x2="21" y2="18"/>
+  </svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Витрина</span>
+        <h1 class="section-title">Галерея работ</h1>
+        <p class="section-desc">
+          Все изделия выполнены вручную. Нажмите на карточку, чтобы рассмотреть фото ближе. Если вам понравилась идея — напишите мне, и мы повторим работу в нужных вам размерах и цвете.
+        </p>
+      </div>
+
+      <!-- Вкладки категорий -->
+      <div class="tabs-wrap" id="categoryTabs"></div>
+
+      <!-- Сетка работ -->
+      <div class="catalog-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Модальное окно (Lightbox) -->
+  <div class="modal" id="photoModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <img id="modalImg" class="modal-img" src="" alt="Фото работы">
+      <div class="modal-info">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <h3 class="modal-title" id="modalTitle">Название работы</h3>
+            <p id="modalCategory" style="font-size:0.85rem; color:var(--color-leaf); font-weight:600; margin-bottom:6px;"></p>
+            <p id="modalSize" class="card-size"></p>
+          </div>
+          <div id="modalPrice" class="card-price" style="font-size:1.1rem; white-space:nowrap;"></div>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+          <a href="#" id="modalTgBtn" target="_blank" rel="noopener" class="btn btn-secondary" style="background:#2AABEE; color:#FFF; border-color:#2AABEE;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:6px;"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Написать в Telegram
+          </a>
+          <a href="#" id="modalWaBtn" target="_blank" rel="noopener" class="btn btn-secondary" style="background:#25D366; color:#FFF; border-color:#25D366;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px; margin-right:6px;"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>WhatsApp
+          </a>
+          <a href="contacts.html" id="modalOrderBtn" class="btn btn-primary">
+            ✉️ Заявка через сайт
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>
+            <span class="brand-icon" style="width:26px;height:26px;">
+              <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+              </svg>
+            </span>
+            Солнечная лоза
+          </h3>
+          <p>Уютные и долговечные изделия ручной работы из бумажной лозы. Создано с любовью и теплом в Новороссийске.</p>
+          <p style="margin-top:12px;font-size:0.9rem;color:#C2A281;">Мастер: <strong style="color:#FFF;" data-contact="master">Наталья Аброскина</strong></p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Разделы сайта</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="gallery.html">Галерея работ</a></li>
+            <li><a href="order.html">Как заказать и уход</a></li>
+            <li><a href="process.html">Процесс создания</a></li>
+            <li><a href="about.html">О мастере</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Связь с мастером</h4>
+          <ul class="footer-links">
+            <li>Телефон: <a href="tel:+79188911619" data-contact="phone">+7 (918) 891-16-19</a></li>
+            <li>Почта: <a href="mailto:79188911620@mail.ru" data-contact="email">79188911620@mail.ru</a></li>
+            <li>Город: <span data-contact="city">г. Новороссийск</span></li>
+            <li>Доставка: СДЭК, Почта России, Ozon, WB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Мастерская «Солнечная лоза» • Ручная работа Натальи Аброскиной</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/contacts.js"></script>
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+    }
+  </script>
+
+  <script src="data/items.js"></script>
+  <script>
+    let currentCategory = 'Все работы';
+
+    const standardCategories = [
+      'Все работы',
+      'Корзинки',
+      'Вазы и кашпо',
+      'Комоды и короба',
+      'Панно',
+      'Гномы и фигурки',
+      'Абажуры',
+      'Для дома'
+    ];
+
+    function initGallery() {
+      if (!window.SITE_ITEMS) return;
+
+      const dynamicCats = [...standardCategories];
+      window.SITE_ITEMS.forEach(it => {
+        if (it.category && !dynamicCats.includes(it.category)) {
+          dynamicCats.push(it.category);
+        }
+      });
+
+      const tabsWrap = document.getElementById('categoryTabs');
+      tabsWrap.innerHTML = dynamicCats.map(cat => `
+        <button class="tab-btn ${cat === currentCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join('');
+
+      renderCards();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === cat);
+      });
+      renderCards();
+    }
+
+    function getFilteredItems() {
+      if (currentCategory === 'Все работы') return window.SITE_ITEMS;
+      return window.SITE_ITEMS.filter(item => item.category === currentCategory);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('galleryGrid');
+      const filtered = getFilteredItems();
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;color:var(--text-muted);padding:40px;">В этом разделе пока нет фотографий, но вы можете прислать свою идею!</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => `
+        <div class="catalog-card">
+          <div class="card-image-wrap" onclick="openModal(${idx})">
+            <img class="card-image" src="images/works/${item.photo}" alt="${item.title || item.category || 'Изделие'}" onerror="this.src='images/placeholder.svg'">
+            <span class="card-badge">${item.category || 'На заказ'}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${item.title || item.category || 'Изделие ручной работы'}</h3>
+            ${item.size ? `<p class="card-size">${item.size}</p>` : ''}
+            <p class="card-desc">${item.desc ? item.desc : 'Ручная работа, натуральная лоза, цвет и размер на ваш выбор.'}</p>
+            <div class="card-footer">
+              <span class="card-price">${item.price ? item.price : 'Цену обсудим при заказе'}</span>
+              <button class="btn btn-primary btn-sm" onclick="openModal(${idx})">Заказать</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal(index) {
+      const filtered = getFilteredItems();
+      const item = filtered[index];
+      if (!item) return;
+
+      document.getElementById('modalImg').src = 'images/works/' + item.photo;
+      document.getElementById('modalImg').onerror = function() { this.src = 'images/placeholder.svg'; };
+      document.getElementById('modalTitle').textContent = item.title || item.category || 'Изделие ручной работы';
+      document.getElementById('modalCategory').textContent = 'Раздел: ' + (item.category || 'Плетение');
+      document.getElementById('modalSize').textContent = item.size ? ('Размеры: ' + item.size) : '';
+      document.getElementById('modalPrice').textContent = item.price ? item.price : 'Цену обсудим при заказе';
+      document.getElementById('modalDesc').textContent = item.desc || 'Ручная работа Натальи Аброскиной. Изделие изготавливается только под заказ: индивидуальные размеры, цвет лозы, форма и декор.';
+
+      const title = item.title || item.category || 'изделие';
+      const tgBase = (window.SITE_CONFIG && window.SITE_CONFIG.telegram) || 'https://t.me/BorisAbroskin';
+      const waBase = (window.SITE_CONFIG && window.SITE_CONFIG.whatsapp) || 'https://wa.me/79188911620';
+      const encodedMsg = encodeURIComponent('Здравствуйте, Наталья! Интересует заказ «' + title + '». Подскажите, пожалуйста, по срокам и стоимости.');
+      
+      const tgBtn = document.getElementById('modalTgBtn');
+      if (tgBtn) {
+        tgBtn.href = tgBase.includes('?') ? (tgBase + '&text=' + encodedMsg) : (tgBase + '?text=' + encodedMsg);
+      }
+      const waBtn = document.getElementById('modalWaBtn');
+      if (waBtn) {
+        waBtn.href = waBase + '?text=' + encodedMsg;
+      }
+      const orderBtn = document.getElementById('modalOrderBtn');
+      if (orderBtn) {
+        orderBtn.href = 'contacts.html?item=' + encodeURIComponent(title) + '#orderForm';
+      }
+
+      document.getElementById('photoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('photoModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', initGallery);
+  </script>
+</body>
+</html>

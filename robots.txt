@@ -1,0 +1,8 @@
+# robots.txt для сайта «Солнечная лоза»
+# Разрешаем индексацию всех страниц сайта для поисковиков (Яндекс, Google, Mail.ru)
+User-agent: *
+Allow: /
+
+# Карта сайта для быстрой индексации всех разделов
+# При подключении собственного домена замените адрес на свой (например, https://solnechnaya-loza.ru/sitemap.xml)
+Sitemap: https://solnechnaya-loza.netlify.app/sitemap.xml
