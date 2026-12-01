@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7A258"/>
+      <stop offset="100%" stop-color="#E67A35"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5E966B"/>
+      <stop offset="100%" stop-color="#3C6345"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="#FAF7F2" stroke="#E8DED1" stroke-width="2"/>
+  <!-- Sun halo / rays -->
+  <circle cx="32" cy="32" r="23" fill="url(#sunGrad)"/>
+  <circle cx="32" cy="32" r="17" fill="#FDF1E8"/>
+  <!-- Sprout / Leaf motif -->
+  <path d="M32 16 C38 22, 42 29, 32 44 C22 29, 26 22, 32 16 Z" fill="url(#leafGrad)"/>
+  <path d="M32 44 C27 40, 22 34, 24 28 C28 29, 30 35, 32 44 Z" fill="#5E966B"/>
+</svg>
