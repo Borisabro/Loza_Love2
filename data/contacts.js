@@ -9,21 +9,21 @@
 
 window.SITE_CONFIG = {
   // Основная информация
-  brandName: "Солнечная лоза",
+  brandName: "Лоза с душой и светом",
   masterName: "Наталья Аброскина",
   city: "г. Новороссийск",
-  tagline: "Тёплые и уютные изделия из бумажной лозы ручной работы",
-  masterPhoto: "images/site/Nata.jpg",
+  tagline: "Практичные и уютные изделия из бумажной лозы ручной работы",
+  masterPhoto: "images/site/nata.jpg",
 
   // Контакты мастера (реальные данные)
   phone: "+7 918 891-16-19",
   phoneDisplay: "+7 (918) 891-16-19",
-  email: "79188911620@mail.ru",
+  email: "zendiv0@mail.ru",
 
   // Ссылки на мессенджеры и соцсети
-  telegram: "https://t.me/BorisAbroskin",       // Ссылка на Telegram (для тестов или рабочая)
-  whatsapp: "https://wa.me/79188911620",         // WhatsApp для быстрых сообщений и звонков
-  max: "https://max.ru/79188911620",             // Профиль в MAX
+  telegram: "https://t.me/@Vesta_nata",       // Ссылка на Telegram (для тестов или рабочая)
+  whatsapp: "https://wa.me/79188911619",         // WhatsApp для быстрых сообщений и звонков
+  max: "https://max.ru/79188911619",             // Профиль в MAX
   vk: "",                                        // Ссылка на ВК (если появится — вставьте)
   ok: "",                                        // Одноклассники (если появятся)
 
