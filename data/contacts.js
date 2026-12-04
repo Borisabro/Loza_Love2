@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   // Контакты мастера (реальные данные)
   phone: "+7 918 891-16-19",
   phoneDisplay: "+7 (918) 891-16-19",
-  email: "zendiv0@mail.ru",
+  email: "",
 
   // Ссылки на мессенджеры и соцсети
   telegram: "https://t.me/@Vesta_nata",       // Ссылка на Telegram (для тестов или рабочая)
